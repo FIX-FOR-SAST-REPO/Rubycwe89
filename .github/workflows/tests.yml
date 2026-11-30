@@ -1,0 +1,43 @@
+name: RSpec Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        ruby-version: ['3.4', '3.3']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+          bundler-cache: true
+
+      - name: Set up database
+        run: |
+          bundle exec rake db:create
+          bundle exec rake db:migrate
+
+      - name: Run RSpec tests
+        run: bundle exec rspec --format progress --color
+
+      - name: Run SQL Injection tests with verbose output
+        run: bundle exec rspec spec/models/user_spec.rb --format documentation
+
+      - name: Verify no secrets in codebase
+        run: |
+          if grep -r "password\|SECRET\|API_KEY" app/ --include="*.rb" | grep -v "# " | grep -v "password:"; then
+            echo "Warning: Check for hardcoded credentials"
+          else
+            echo "✓ No obvious secrets found"
+          fi
