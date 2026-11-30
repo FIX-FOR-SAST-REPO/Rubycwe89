@@ -21,7 +21,6 @@ def find_user_by_email(email)
   User.find_by_sql("SELECT * FROM users WHERE email = '#{email}'")
 end
 ```
-
 ### Example 2: Dynamic Query Building (VULNERABLE)
 **File:** `app/controllers/search_controller.rb`
 
