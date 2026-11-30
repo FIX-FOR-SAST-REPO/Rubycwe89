@@ -8,7 +8,6 @@ class UsersController < ApplicationController
     @users = User.find_by_sql("SELECT * FROM users WHERE name LIKE '%#{search_term}%'")
     render :index
   end
-
   # VULNERABLE: Filter by status with injection
   def vulnerable_filter
     status = params[:status]
