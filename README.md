@@ -16,7 +16,7 @@ CWE-89 occurs when user-controlled input is included in SQL queries without prop
 **File:** `app/models/user_model.rb`
 
 ```ruby
-# VULNERABLE: Direct string concatenation
+# VULNERABLE: Direct string concatenationf
 def find_user_by_email(email)
   User.find_by_sql("SELECT * FROM users WHERE email = '#{email}'")
 end
